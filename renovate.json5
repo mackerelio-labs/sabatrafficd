@@ -14,7 +14,7 @@
       "matchDatasources": ["golang-version"],
       "matchDepTypes": ["toolchain"],
       "matchUpdateTypes": ["patch"],
-      "automerge": true
+      "automerge": true,
       "automergeType": "pr"
     },
     {

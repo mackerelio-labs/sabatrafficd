@@ -2,7 +2,7 @@ module github.com/mackerelio-labs/sabatrafficd
 
 go 1.26.10
 
-toolchain go1.27.4
+toolchain go1.27.5
 
 require (
 	github.com/coreos/go-systemd/v22 v22.7.0

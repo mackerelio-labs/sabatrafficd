@@ -1,0 +1,32 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "minimumReleaseAge": "5 days",
+  "extends": ["schedule:weekly"],
+  "labels": ["dependencies"],
+  "packageRules": [
+    {
+      // GitHub Actionsのminor/patchリリースはautomergeする
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true,
+      "automergeType": "pr"
+    },
+    {
+      // Go toolchain patchバージョン更新はautomergeする
+      "matchManagers": ["gomod"],
+      "matchDatasources": ["golang-version"],
+      "matchDepTypes": ["toolchain"],
+      "matchUpdateTypes": ["patch"],
+      "automerge": true,
+      "automergeType": "pr"
+    },
+    {
+      // Go toolchain minorバージョン更新はautomergeしない
+      "matchManagers": ["gomod"],
+      "matchDatasources": ["golang-version"],
+      "matchDepTypes": ["toolchain"],
+      "matchUpdateTypes": ["minor"],
+      "automerge": false,
+    },
+  ],
+}

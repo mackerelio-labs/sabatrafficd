@@ -1,0 +1,21 @@
+name: hooks by attach labels
+
+"on":
+  issues:
+    types: [labeled]
+  pull_request_target:
+    types: [labeled]
+
+jobs:
+  approve-renovate-pr:
+    # Renovate 専用。人が付けたときは動かない
+    if: github.event.label.name == 'renovate/auto-approve' && github.actor == 'renovate[bot]'
+    runs-on: ubuntu-slim
+    permissions:
+      pull-requests: write
+    steps:
+      - name: approve
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh pr review "$PR_NUMBER" -R "$GITHUB_REPOSITORY" --approve --body "approved by renovate/auto-approve labels."

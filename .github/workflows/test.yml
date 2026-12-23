@@ -21,3 +21,21 @@ jobs:
       os-versions: '["ubuntu-latest"]'
       pre: |
         echo "GOTOOLCHAIN=auto" >> $GITHUB_ENV
+
+  check-status:
+    needs:
+      - lint
+      - test
+    if: always()
+    runs-on: ubuntu-slim
+    steps:
+      - name: Fail workflow if tests failed
+        if: contains(join(needs.*.result, ','), 'failure')
+        run: |
+          echo "Some jobs failed." >&2
+          exit 1
+      - name: Fail workflow if tests cancelled
+        if: contains(join(needs.*.result, ','), 'cancelled')
+        run: |
+          echo "Some jobs were cancelled." >&2
+          exit 1

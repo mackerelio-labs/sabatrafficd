@@ -3,6 +3,7 @@
   "minimumReleaseAge": "5 days",
   "extends": ["schedule:daily"],
   "labels": ["dependencies"],
+  "postUpdateOptions": ["gomodTidy", "gomodUpdateImportPaths"],
   "packageRules": [
     {
       // GitHub Actionsのminor/patchリリースはautomergeする
